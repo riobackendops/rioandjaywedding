@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Find your seat · Rio and Jay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Ms+Madi&family=Spectral:wght@400;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{--green:#062b1f;--green3:#245442;--cream:#f3efe6;--paper:#fbf8f2;--ink:#15261f;--mint:#d5ebe0;--sage:#a9c4b7;--gold:#f3d9a4;--mark:#f0cf86}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--green);color:var(--mint);font-family:'Spectral',Georgia,serif;font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 48px}
+header{text-align:center;padding:34px 0 18px}
+.script{font-family:'Ms Madi',cursive;font-size:36px;color:var(--gold);line-height:1}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(34px,9vw,48px);color:var(--cream);margin:6px 0 4px}
+.meta{font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+label{display:block;text-align:center;margin:6px 0 8px;color:var(--sage)}
+input{width:100%;min-height:54px;padding:0 20px;border-radius:999px;border:2px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;font-size:18px;text-align:center}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#result{margin:12px 0 0;text-align:center}
+#result p{margin:6px 0}
+#result button{display:block;width:100%;border:0;font:inherit;font-size:17px;cursor:pointer;background:var(--mark);color:var(--ink);border-radius:14px;padding:10px 16px;margin-top:8px;font-weight:600}
+h2{font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);text-align:center;margin:30px 0 10px}
+.map{display:block;width:100%;height:auto;background:#0d3a2b;border:1.5px solid var(--green3);border-radius:16px;scroll-margin-top:12px}
+.map .tb{fill:#a9c4b7;stroke:none}
+.map .curve{fill:none;stroke:#a9c4b7;stroke-width:64;stroke-linejoin:round}
+.map .ch{fill:#f3efe6;opacity:.38}
+.map text{font-family:'Playfair Display',Georgia,serif;text-anchor:middle;dominant-baseline:central}
+.map .badge circle{fill:var(--green);stroke:var(--cream);stroke-width:4}
+.map .badge text{fill:var(--cream);font-size:54px}
+.map .tbl.on .tb{fill:var(--mark)}
+.map .tbl.on .curve{stroke:var(--mark)}
+.map .tbl.on .ch{fill:var(--mark);opacity:1}
+.map .tbl.on .badge circle{fill:var(--mark);stroke:var(--ink)}
+.map .tbl.on .badge text{fill:var(--ink);font-weight:600}
+.map .ch.me,.map .tbl.on .ch.me{fill:#ff6f61;opacity:1;stroke:#fff;stroke-width:6}
+.map #arrow path{fill:#ff6f61;stroke:#fff;stroke-width:6;stroke-linejoin:round}
+.map .note{fill:var(--sage);font-family:'Courier Prime',monospace;font-size:36px;letter-spacing:4px}
+.map .us{fill:var(--gold);font-size:50px}
+footer{text-align:center;color:var(--sage);font-size:15px;margin-top:28px}
+footer a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="script">Rio and Jay</div>
+  <h1>Find your seat</h1>
+  <div class="meta">12.20.2026 · The VFarm Bamban</div>
+</header>
+
+<label for="q">Type your name</label>
+<input id="q" type="search" placeholder="e.g. your first or last name" autocomplete="off">
+<div id="result" aria-live="polite"></div>
+
+<h2>The red arrow is your seat</h2>
+<svg class="map" id="floor" viewBox="0 100 1600 1010" role="img" aria-label="Floor plan of the reception tables"><text class="note" x="800" y="150">BACKDROP</text><text class="us" x="800" y="225">Rio and Jay</text><rect x="715" y="265" width="170" height="70" rx="10" fill="#eadfc8"/><g class="tbl" data-n="6"><path class="curve" d="M200,375 C280,305 440,360 440,505 C440,650 160,710 160,855 C160,1000 320,1055 400,985"/><g class="badge"><circle cx="300" cy="680" r="42"/><text x="300" y="680">6</text></g></g><g class="tbl" data-n="2"><path class="curve" d="M1400,375 C1320,305 1160,360 1160,505 C1160,650 1440,710 1440,855 C1440,1000 1280,1055 1200,985"/><g class="badge"><circle cx="1300" cy="680" r="42"/><text x="1300" y="680">2</text></g></g><g class="tbl" data-n="7"><circle class="tb" cx="150" cy="505" r="60"/><g class="badge"><circle cx="150" cy="505" r="42"/><text x="150" y="505">7</text></g></g><g class="tbl" data-n="4"><circle class="tb" cx="800" cy="450" r="60"/><g class="badge"><circle cx="800" cy="450" r="42"/><text x="800" y="450">4</text></g></g><g class="tbl" data-n="1"><circle class="tb" cx="1450" cy="505" r="60"/><g class="badge"><circle cx="1450" cy="505" r="42"/><text x="1450" y="505">1</text></g></g><g class="tbl" data-n="5"><rect class="tb" x="587" y="560" width="136" height="420" rx="10"/><g class="badge"><circle cx="655" cy="770" r="42"/><text x="655" y="770">5</text></g></g><g class="tbl" data-n="3"><rect class="tb" x="877" y="560" width="136" height="420" rx="10"/><g class="badge"><circle cx="945" cy="770" r="42"/><text x="945" y="770">3</text></g></g><g id="arrow"></g></svg>
+
+<footer><a href="/">Back to the wedding site</a></footer>
+</div>
+<script>
+var T={
+1:['Mary Gea Dessa Oquindo','Angelu Franco','Al Oquindo','Jennifer Bombase'],
+2:['Kenneth Lance Dumandan','John Anthony Silva','Art Matthew Postrado','Roldan','Eugenie Mari Bautista','Rafael Dela Cruz Espinosa','Judith Gonzales','Arman Jerald Ardenaso','Mirachael Garcia','Christine Joy Elizalde','Paulo Medina','Vincent Lexter Dueñas','Jonathan Ong','Mikee Chan','Roselle Joy Miclat','Quinn Kael Pajarito','Ritz Gonzales','Danah Mae Villanueva','Justin Caniones','Hannah Ricci Santos','Chet Buenfeliz Tacliad','Faye Ponce','John Michael Salto','Hanz Ponce','Myung Kook Ko','Raymundo "Gray" Timbol','Cris Cho','Doc Carina David','Colonel Jose Marie Basa'],
+3:['Herbert Acpal','Ranya Hizam','Demi Aguilar','Ali Zaki','Lovelyn Sembrano','Ranielle Estarija','Jeffrey Sembrano','Jay Baluyut','Saimon Padulip','Frederick Sison'],
+4:['Lianne Dela Rosa','Althea Therese Amaga','Kim Padron','Angel Abellana'],
+5:['Ezekiel Bondoc','John Paul Catungal','Chavy Sumayang','Shiela Catungal','Riolyn Cagongon +1','Nathanael Lapuz','Riolyn Cagongon','Jazel Lapuz','Nurse Alma','John Padulip'],
+6:['Jenilyn Seballow Campos','Joy Ryan Millo','Akeira Pagaduan','Bem Pajarito','Paulo Pagaduan','Kylo Pajarito','Paula Pagaduan','Jhoanna Pajarito','Iori Pagaduan','Lady De Leon','Edna Lucas','Lady De Leon +1','Nikko Angelo Lucas','Jean Francis Bagcal','Geraldine Pastolero','Mark Renjo Dela Cruz','Tope Abarquez','Juliet Jasmin Dela Cruz','Roel Jacob +1','Shekaina Domingo','Roel Jacob','Merlita Dela Cruz','Nestor Gonzales','Rene Dela Cruz','Eulalia Gonzales','Roy Gonzales','Franco Madrid','Marilou Legaspi','Lyn Madrid'],
+7:['Jeffrey Miranda','Patrick Lee Orquiola','Jhill Sunga','Manilyn Isais']
+};
+var q=document.getElementById('q'),res=document.getElementById('result');
+var NS='http://www.w3.org/2000/svg',SIDE={},SEAT={};
+Object.keys(T).forEach(function(n){
+  SIDE[n]=[T[n].filter(function(p,i){return i%2===0}),T[n].filter(function(p,i){return i%2===1})];
+});
+// Table 2's last row has a name in the right column only.
+SIDE[2][1].push(SIDE[2][0].pop());
+var ROUND={7:[150,505],4:[800,450],1:[1450,505]},LONG={5:655,3:945};
+Object.keys(SIDE).forEach(function(n){
+  var g=document.querySelector('.tbl[data-n="'+n+'"]'),badge=g.querySelector('.badge'),path=g.querySelector('.curve');
+  SIDE[n].forEach(function(names,side){
+    var sign=side?1:-1;
+    names.forEach(function(name,i){
+      var x,y,ox,oy;
+      if(path){
+        var len=path.getTotalLength(),d=len*(i+0.5)/names.length,a=path.getPointAtLength(d-2),b=path.getPointAtLength(d+2),p=path.getPointAtLength(d);
+        var dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;
+        // +1 side faces left wherever the table runs downwards
+        ox=-dy/l*-sign;oy=dx/l*-sign;x=p.x+ox*58;y=p.y+oy*58;
+      }else if(LONG[n]){
+        x=LONG[n]+sign*100;y=600+i*85;ox=sign;oy=0;
+      }else{
+        x=ROUND[n][0]+sign*80;y=ROUND[n][1]+(i?45:-45);ox=sign*0.87;oy=i?0.49:-0.49;
+      }
+      var c=document.createElementNS(NS,'circle');
+      c.setAttribute('class','ch');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',18);
+      g.insertBefore(c,badge);
+      SEAT[n+'|'+name]={el:c,x:x,y:y,ox:ox,oy:oy,side:side?'right':'left'};
+    });
+  });
+});
+var arrow=document.getElementById('arrow'),me=null;
+function point(key){
+  if(me){me.classList.remove('me');me.setAttribute('r',18)}
+  me=null;arrow.innerHTML='';
+  var s=SEAT[key];if(!s)return;
+  me=s.el;me.classList.add('me');me.setAttribute('r',28);
+  // keep the arrow on the map and off the table: if the outer side would be cut off, point from above or below
+  var v=s.oy>0?1:-1,ways=[[s.ox,s.oy],[0,v],[0,-v],[-s.ox,-s.oy]];
+  var w=ways.filter(function(w){var x=s.x+w[0]*185,y=s.y+w[1]*185;return x>=70&&x<=1530&&y>=125&&y<=1085})[0]||ways[3];
+  var ox=w[0],oy=w[1];
+  var deg=Math.atan2(oy,ox)*180/Math.PI;
+  arrow.innerHTML='<path transform="translate('+s.x+' '+s.y+') rotate('+deg+')" d="M38 0 L100 -46 L94 -18 L180 -18 L180 18 L94 18 L100 46 Z"/>';
+}
+function light(list){
+  [].forEach.call(document.querySelectorAll('.tbl'),function(g){g.classList.toggle('on',list.indexOf(g.getAttribute('data-n'))>-1)});
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+q.addEventListener('input',function(){
+  var words=norm(q.value).split(/\s+/).filter(Boolean),on=q.value.trim().length>1,hits=[];
+  if(on)Object.keys(T).forEach(function(n){
+    T[n].forEach(function(p){if(words.every(function(w){return norm(p).indexOf(w)>-1}))hits.push([p,n])});
+  });
+  var few=hits.length<=6;
+  light(few?hits.map(function(h){return h[1]}):[]);
+  point(on&&hits.length===1?hits[0][1]+'|'+hits[0][0]:'');
+  res.innerHTML=!on?'':!hits.length?'<p>We can’t find that name. Try just your first or last name, or ask a coordinator.</p>':!few?'<p>'+hits.length+' matches. Keep typing.</p>':hits.map(function(h){return '<button type="button" data-t="'+h[1]+'" data-p="'+esc(h[0])+'">'+esc(h[0])+' · Table '+h[1]+', '+SEAT[h[1]+'|'+h[0]].side+' side</button>'}).join('');
+});
+res.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-t]');if(!b)return;
+  light([b.getAttribute('data-t')]);point(b.getAttribute('data-t')+'|'+b.getAttribute('data-p'));q.blur();
+  document.getElementById('floor').scrollIntoView({block:'center'});
+});
+</script>
+</body>
+</html>
