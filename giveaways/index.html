@@ -30,6 +30,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-o
 .switch button{font:inherit;min-height:46px;border:0;border-radius:999px;background:none;color:var(--mint);cursor:pointer}
 .switch button[aria-pressed=true]{background:var(--gold);color:var(--ink);font-weight:600}
 h2 small{font-family:'Courier Prime',monospace;font-size:13px;color:#5b6b61;margin-left:8px}
+.also{display:block;margin-top:2px;font-size:13px;font-weight:600;color:#7a1016}
 .where{font-size:13px;color:#5b6b61;white-space:nowrap}
 .status{text-align:center;color:var(--sage);font-size:14px;margin:10px 0 0}
 section{background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 14px;margin-top:14px}
@@ -39,7 +40,7 @@ label.row input{width:24px;height:24px;accent-color:#245442;margin:0}
 .name{font-size:16px;line-height:1.25}
 .items{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
 .chip{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.row.done .name{text-decoration:line-through;opacity:.5}
+.row.done .nm{text-decoration:line-through;opacity:.5}
 .row.done .items{opacity:.4}
 .g-c{background:#fff;border:1.5px solid #b9b1a0}
 .g-h{background:#b6d7a8}.g-d{background:#9fc5e8}.g-s{background:#c27ba0}.g-p{background:#ead1dc}
@@ -80,8 +81,8 @@ var view='table',ORDER=['d','s','p','h','k','l','v','c'];
 // ticks are kept per person and item, so both views stay in step
 function has(p,k){return !!(done[p.n+'|'+k]||done[p.n])}
 function all(p){return p.items.every(function(k){return has(p,k)})}
-function row(p,keys,right,on){
-  return '<label class="row'+(on?' done':'')+'"><input type="checkbox" data-n="'+esc(p.n)+'" data-k="'+keys.join(',')+'"'+(on?' checked':'')+'><span class="name">'+esc(p.n)+'</span>'+right+'</label>';
+function row(p,keys,right,on,note){
+  return '<label class="row'+(on?' done':'')+'"><input type="checkbox" data-n="'+esc(p.n)+'" data-k="'+keys.join(',')+'"'+(on?' checked':'')+'><span class="name"><span class="nm">'+esc(p.n)+'</span>'+(note?'<span class="also">'+note+'</span>':'')+'</span>'+right+'</label>';
 }
 function where(t){return t==='0'?'No seat':'Table '+t}
 function draw(){
@@ -99,7 +100,8 @@ function draw(){
       if(pick&&pick!==k)return;
       var rows=shown.filter(function(p){return p.items.indexOf(k)>-1});if(!rows.length)return;
       html+='<section><h2><span class="chip g-'+k+'">'+ITEM[k]+'</span><small>'+rows.length+'</small></h2>'+rows.map(function(p){
-        return row(p,[k],'<span class="where">'+where(p.t)+'</span>',has(p,k));
+        var others=p.items.filter(function(x){return x!==k}).map(function(x){return ITEM[x]});
+        return row(p,[k],'<span class="where">'+where(p.t)+'</span>',has(p,k),others.length?'Also gets: '+others.join(', '):'');
       }).join('')+'</section>';
     });
   }
