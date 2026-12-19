@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Giveaway guide · Rio and Jay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Ms+Madi&family=Spectral:wght@400;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{--green:#062b1f;--green3:#245442;--cream:#f3efe6;--paper:#fbf8f2;--ink:#15261f;--mint:#d5ebe0;--sage:#a9c4b7;--gold:#f3d9a4;--mark:#f0cf86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--green);color:var(--mint);font-family:'Spectral',Georgia,serif;font-size:17px;line-height:1.45}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+header{text-align:center;padding:30px 0 14px}
+.script{font-family:'Ms Madi',cursive;font-size:34px;color:var(--gold);line-height:1}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(30px,8vw,44px);color:var(--cream);margin:6px 0 4px}
+.meta{font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.rule{background:var(--mark);color:var(--ink);border-radius:14px;padding:12px 16px;text-align:center;font-weight:600;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{font:inherit;cursor:pointer;text-align:left;border:3px solid transparent;border-radius:14px;padding:8px 12px;color:var(--ink);min-height:64px}
+.tile b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:26px;line-height:1.1}
+.tile span{font-size:13.5px;line-height:1.2;display:block}
+.tile[aria-pressed=true]{border-color:var(--cream);box-shadow:0 0 0 3px var(--gold)}
+input[type=search]{width:100%;min-height:52px;margin-top:14px;padding:0 20px;border-radius:999px;border:2px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;text-align:center}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.status{text-align:center;color:var(--sage);font-size:14px;margin:10px 0 0}
+section{background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 14px;margin-top:14px}
+h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:22px;margin:4px 0 2px}
+label.row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;min-height:52px;padding:6px 0;border-top:1px solid #e3dbcc;cursor:pointer}
+label.row input{width:24px;height:24px;accent-color:#245442;margin:0}
+.name{font-size:16px;line-height:1.25}
+.items{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.chip{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.row.done .name{text-decoration:line-through;opacity:.5}
+.row.done .items{opacity:.4}
+.g-c{background:#fff;border:1.5px solid #b9b1a0}
+.g-h{background:#b6d7a8}.g-d{background:#9fc5e8}.g-s{background:#c27ba0}.g-p{background:#ead1dc}
+.g-k{background:#f6a94a}.g-l{background:#b4a7d6}.g-v{background:#d9d9d9}
+footer{text-align:center;margin-top:24px}
+footer button{font:inherit;font-size:14px;background:none;border:1px solid var(--sage);color:var(--sage);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="script">Rio and Jay</div>
+  <h1>Giveaway guide</h1>
+  <div class="meta">For the entourage team</div>
+</header>
+<div class="rule">Every guest gets a candle, plus the item next to their name.</div>
+<div class="tiles" id="tiles"></div>
+<input id="q" type="search" placeholder="Search a guest name" aria-label="Search a guest name" autocomplete="off">
+<p class="status" id="status" aria-live="polite"></p>
+<div id="list"></div>
+<footer><button type="button" id="reset">Clear all ticks on this phone</button></footer>
+</div>
+<script>
+// table;name;item;extra items
+var DATA="1;Mary Gea Dessa Oquindo;c|1;Angelu Franco;h|1;Al Oquindo;d|1;Jennifer Bombase;h|2;Kenneth Lance Dumandan;s|2;John Anthony Silva;s|2;Art Matthew Postrado;s|2;Roldan;s|2;Eugenie Mari Bautista;p|2;Rafael Dela Cruz Espinosa;p|2;Judith Gonzales;l|2;Arman Jerald Ardenaso;c|2;Mirachael Garcia;p|2;Christine Joy Elizalde;p|2;Paulo Medina;d|2;Vincent Lexter Dueñas;d|2;Jonathan Ong;p|2;Mikee Chan;p;v|2;Roselle Joy Miclat;h|2;Quinn Kael Pajarito;h|2;Ritz Gonzales;c|2;Danah Mae Villanueva;k;h|2;Justin Caniones;d|2;Hannah Ricci Santos;p|2;Chet Buenfeliz Tacliad;p|2;Faye Ponce;p|2;John Michael Salto;p|2;Hanz Ponce;c|2;Myung Kook Ko;d|2;Raymundo \"Gray\" Timbol;l|2;Cris Cho;d|2;Doc Carina David;l|2;Colonel Jose Marie Basa;c|3;Herbert Acpal;s|3;Ranya Hizam;h|3;Demi Aguilar;h|3;Ali Zaki;s|3;Lovelyn Sembrano;p|3;Ranielle Estarija;s|3;Jeffrey Sembrano;d|3;Jay Baluyut;s|3;Saimon Padulip;k|3;Frederick Sison;p|4;Lianne Dela Rosa;p|4;Althea Therese Amaga;p|4;Kim Padron;d|4;Angel Abellana;p|5;Ezekiel Bondoc;c|5;John Paul Catungal;c|5;Chavy Sumayang;s|5;Shiela Catungal;s|5;Riolyn Cagongon +1;c|5;Nathanael Lapuz;s|5;Riolyn Cagongon;d|5;Jazel Lapuz;c|5;Nurse Alma;h|5;John Padulip;k|6;Jenilyn Seballow Campos;k|6;Joy Ryan Millo;d|6;Akeira Pagaduan;c|6;Bem Pajarito;d|6;Paulo Pagaduan;d|6;Kylo Pajarito;c|6;Paula Pagaduan;l|6;Jhoanna Pajarito;l|6;Iori Pagaduan;c|6;Lady De Leon;d|6;Edna Lucas;p|6;Lady De Leon +1;c|6;Nikko Angelo Lucas;s|6;Jean Francis Bagcal;s|6;Geraldine Pastolero;l|6;Mark Renjo Dela Cruz;s|6;Tope Abarquez;s|6;Juliet Jasmin Dela Cruz;c|6;Roel Jacob +1;h|6;Shekaina Domingo;s|6;Roel Jacob;d|6;Merlita Dela Cruz;l|6;Nestor Gonzales;d|6;Rene Dela Cruz;s|6;Eulalia Gonzales;l|6;Roy Gonzales;l|6;Franco Madrid;d|6;Marilou Legaspi;l|6;Lyn Madrid;h|7;Jeffrey Miranda;d|7;Patrick Lee Orquiola;d|7;Jhill Sunga;h|7;Manilyn Isais;h|0;Jamille Fajardo (Violin);k|0;Jonathan (Guitarist);k|0;Nina Pallera (Vocalist);s;h|0;Carissa (Plan B);k;v|0;Sitter;k|0;Ms. Anne;k;v|0;Ms. B;k;v";
+var ITEM={c:'Candle only',h:'Hand soap',d:'Diamond Hill',s:'Beats the Devil Shiraz',p:'Pink Moscato',k:'Cheesecake',l:'Capiz lamp',v:'Silver gift'};
+var PEOPLE=DATA.split('|').map(function(s){var a=s.split(';');return {t:a[0],n:a[1],items:a.slice(2)}});
+var KEY='giveaways-done',done={};
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+var pick='';
+function $(i){return document.getElementById(i)}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function count(k){return PEOPLE.filter(function(p){return p.items.indexOf(k)>-1}).length}
+$('tiles').innerHTML=['d','s','p','h','k','l','v','c'].map(function(k){return '<button type="button" class="tile g-'+k+'" data-k="'+k+'" aria-pressed="false"><b>'+count(k)+'</b><span>'+ITEM[k]+'</span></button>'}).join('');
+function draw(){
+  var w=norm($('q').value.trim()),shown=PEOPLE.filter(function(p){return (!pick||p.items.indexOf(pick)>-1)&&norm(p.n).indexOf(w)>-1});
+  var html='';
+  ['1','2','3','4','5','6','7','0'].forEach(function(t){
+    var rows=shown.filter(function(p){return p.t===t});if(!rows.length)return;
+    html+='<section><h2>'+(t==='0'?'Suppliers and crew (no seat)':'Table '+t)+'</h2>'+rows.map(function(p){
+      var on=done[p.n];
+      return '<label class="row'+(on?' done':'')+'"><input type="checkbox" data-n="'+esc(p.n)+'"'+(on?' checked':'')+'><span class="name">'+esc(p.n)+'</span><span class="items">'+p.items.map(function(k){return '<span class="chip g-'+k+'">'+ITEM[k]+'</span>'}).join('')+'</span></label>';
+    }).join('')+'</section>';
+  });
+  $('list').innerHTML=html||'<p class="status">No one matches that search.</p>';
+  status();
+}
+function status(){
+  var n=PEOPLE.filter(function(p){return done[p.n]}).length;
+  $('status').textContent=n+' of '+PEOPLE.length+' given'+(pick?' · showing '+ITEM[pick]+' only, tap it again to show all':'');
+}
+$('tiles').addEventListener('click',function(e){
+  var b=e.target.closest('.tile');if(!b)return;
+  pick=pick===b.dataset.k?'':b.dataset.k;
+  [].forEach.call(document.querySelectorAll('.tile'),function(x){x.setAttribute('aria-pressed',String(x.dataset.k===pick))});
+  draw();
+});
+$('q').addEventListener('input',draw);
+$('list').addEventListener('change',function(e){
+  var c=e.target;if(c.checked)done[c.dataset.n]=1;else delete done[c.dataset.n];
+  c.closest('.row').classList.toggle('done',c.checked);
+  try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}
+  status();
+});
+$('reset').addEventListener('click',function(){
+  if(!confirm('Clear every tick on this phone?'))return;
+  done={};try{localStorage.removeItem(KEY)}catch(x){}draw();
+});
+draw();
+</script>
+</body>
+</html>
