@@ -26,6 +26,11 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(
 .tile[aria-pressed=true]{border-color:var(--cream);box-shadow:0 0 0 3px var(--gold)}
 input[type=search]{width:100%;min-height:52px;margin-top:14px;padding:0 20px;border-radius:999px;border:2px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;text-align:center}
 button:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border:1.5px solid var(--green3);border-radius:999px}
+.switch button{font:inherit;min-height:46px;border:0;border-radius:999px;background:none;color:var(--mint);cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--gold);color:var(--ink);font-weight:600}
+h2 small{font-family:'Courier Prime',monospace;font-size:13px;color:#5b6b61;margin-left:8px}
+.where{font-size:13px;color:#5b6b61;white-space:nowrap}
 .status{text-align:center;color:var(--sage);font-size:14px;margin:10px 0 0}
 section{background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 14px;margin-top:14px}
 h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:22px;margin:4px 0 2px}
@@ -52,6 +57,7 @@ footer button{font:inherit;font-size:14px;background:none;border:1px solid var(-
 </header>
 <div class="rule">Every guest gets a candle, plus the item next to their name.</div>
 <div class="tiles" id="tiles"></div>
+<div class="switch" role="group" aria-label="Group the list"><button type="button" data-v="table" aria-pressed="true">By table</button><button type="button" data-v="item" aria-pressed="false">By giveaway</button></div>
 <input id="q" type="search" placeholder="Search a guest name" aria-label="Search a guest name" autocomplete="off">
 <p class="status" id="status" aria-live="polite"></p>
 <div id="list"></div>
@@ -70,23 +76,46 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g
 function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function count(k){return PEOPLE.filter(function(p){return p.items.indexOf(k)>-1}).length}
 $('tiles').innerHTML=['d','s','p','h','k','l','v','c'].map(function(k){return '<button type="button" class="tile g-'+k+'" data-k="'+k+'" aria-pressed="false"><b>'+count(k)+'</b><span>'+ITEM[k]+'</span></button>'}).join('');
+var view='table',ORDER=['d','s','p','h','k','l','v','c'];
+// ticks are kept per person and item, so both views stay in step
+function has(p,k){return !!(done[p.n+'|'+k]||done[p.n])}
+function all(p){return p.items.every(function(k){return has(p,k)})}
+function row(p,keys,right,on){
+  return '<label class="row'+(on?' done':'')+'"><input type="checkbox" data-n="'+esc(p.n)+'" data-k="'+keys.join(',')+'"'+(on?' checked':'')+'><span class="name">'+esc(p.n)+'</span>'+right+'</label>';
+}
+function where(t){return t==='0'?'No seat':'Table '+t}
 function draw(){
   var w=norm($('q').value.trim()),shown=PEOPLE.filter(function(p){return (!pick||p.items.indexOf(pick)>-1)&&norm(p.n).indexOf(w)>-1});
   var html='';
-  ['1','2','3','4','5','6','7','0'].forEach(function(t){
-    var rows=shown.filter(function(p){return p.t===t});if(!rows.length)return;
-    html+='<section><h2>'+(t==='0'?'Suppliers and crew (no seat)':'Table '+t)+'</h2>'+rows.map(function(p){
-      var on=done[p.n];
-      return '<label class="row'+(on?' done':'')+'"><input type="checkbox" data-n="'+esc(p.n)+'"'+(on?' checked':'')+'><span class="name">'+esc(p.n)+'</span><span class="items">'+p.items.map(function(k){return '<span class="chip g-'+k+'">'+ITEM[k]+'</span>'}).join('')+'</span></label>';
-    }).join('')+'</section>';
-  });
+  if(view==='table'){
+    ['1','2','3','4','5','6','7','0'].forEach(function(t){
+      var rows=shown.filter(function(p){return p.t===t});if(!rows.length)return;
+      html+='<section><h2>'+(t==='0'?'Suppliers and crew (no seat)':'Table '+t)+'</h2>'+rows.map(function(p){
+        return row(p,p.items,'<span class="items">'+p.items.map(function(k){return '<span class="chip g-'+k+'">'+ITEM[k]+'</span>'}).join('')+'</span>',all(p));
+      }).join('')+'</section>';
+    });
+  }else{
+    ORDER.forEach(function(k){
+      if(pick&&pick!==k)return;
+      var rows=shown.filter(function(p){return p.items.indexOf(k)>-1});if(!rows.length)return;
+      html+='<section><h2><span class="chip g-'+k+'">'+ITEM[k]+'</span><small>'+rows.length+'</small></h2>'+rows.map(function(p){
+        return row(p,[k],'<span class="where">'+where(p.t)+'</span>',has(p,k));
+      }).join('')+'</section>';
+    });
+  }
   $('list').innerHTML=html||'<p class="status">No one matches that search.</p>';
   status();
 }
 function status(){
-  var n=PEOPLE.filter(function(p){return done[p.n]}).length;
-  $('status').textContent=n+' of '+PEOPLE.length+' given'+(pick?' · showing '+ITEM[pick]+' only, tap it again to show all':'');
+  var n=PEOPLE.filter(all).length;
+  $('status').textContent=n+' of '+PEOPLE.length+' people done'+(pick?' · showing '+ITEM[pick]+' only, tap it again to show all':'');
 }
+document.querySelector('.switch').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  view=b.dataset.v;
+  [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
+  draw();
+});
 $('tiles').addEventListener('click',function(e){
   var b=e.target.closest('.tile');if(!b)return;
   pick=pick===b.dataset.k?'':b.dataset.k;
@@ -95,7 +124,9 @@ $('tiles').addEventListener('click',function(e){
 });
 $('q').addEventListener('input',draw);
 $('list').addEventListener('change',function(e){
-  var c=e.target;if(c.checked)done[c.dataset.n]=1;else delete done[c.dataset.n];
+  var c=e.target,p=PEOPLE.filter(function(x){return x.n===c.dataset.n})[0];
+  if(done[p.n]){p.items.forEach(function(k){done[p.n+'|'+k]=1});delete done[p.n]}
+  c.dataset.k.split(',').forEach(function(k){if(c.checked)done[p.n+'|'+k]=1;else delete done[p.n+'|'+k]});
   c.closest('.row').classList.toggle('done',c.checked);
   try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}
   status();
